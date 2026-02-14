@@ -18,12 +18,6 @@ function App() {
           <br className="hidden sm:block" />
           We'll be back online shortly — thank you for your patience!
         </p>
-
-
-        {/* Optional subtle footer */}
-        <p className="text-sm text-gray-400 pt-12">
-          © {new Date().getFullYear()} Boyd — Coming back stronger
-        </p>
       </div>
     </div>
   )
