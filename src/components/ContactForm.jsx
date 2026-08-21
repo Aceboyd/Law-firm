@@ -1,80 +1,3 @@
-// import React, { useState, useEffect } from 'react';
-// import { Send, User, Mail, Phone, MessageSquare, CheckCircle2 } from 'lucide-react';
-// import emailjs from '@emailjs/browser';
-
-// const ContactForm = () => {
-//   const [formData, setFormData] = useState({
-//     name: '',
-//     email: '',
-//     phone: '',
-//     message: '',
-//     agreeToTerms: false,
-//   });
-//   const [isSubmitted, setIsSubmitted] = useState(false);
-//   const [isLoading, setIsLoading] = useState(false);
-//   const [error, setError] = useState(null);
-
-//   // Initialize EmailJS with Public Key
-//   useEffect(() => {
-//     emailjs.init(import.meta.env.VITE_EMAILJS_PUBLIC_KEY); // FTf7JFB8AZozX0B6B
-//   }, []);
-
-//   const handleSubmit = (e) => {
-//     e.preventDefault();
-//     setError(null);
-//     setIsLoading(true);
-
-//     emailjs
-//       .send(
-//         import.meta.env.VITE_EMAILJS_SERVICE_ID, // service_6rxc9au
-//         import.meta.env.VITE_EMAILJS_TEMPLATE_ID, // template_um88sbf
-//         {
-//           from_name: formData.name,
-//           from_email: formData.email,
-//           phone: formData.phone,
-//           message: formData.message,
-//         }
-//       )
-//       .then(() => {
-//         setIsSubmitted(true);
-//         setTimeout(() => {
-//           setIsSubmitted(false);
-//           setFormData({
-//             name: '',
-//             email: '',
-//             phone: '',
-//             message: '',
-//             agreeToTerms: false,
-//           });
-//         }, 3000);
-//       })
-//       .catch((error) => {
-//         setError('Failed to send message. Please try again later.');
-//         console.error('EmailJS error:', error);
-//       })
-//       .finally(() => {
-//         setIsLoading(false);
-//       });
-//   };
-
-//   const handleChange = (e) => {
-//     const { name, value, type } = e.target;
-//     setFormData((prev) => ({
-//       ...prev,
-//       [name]: type === 'checkbox' ? e.target.checked : value,
-//     }));
-//   };
-
-//   if (isSubmitted) {
-//     return (
-      
-
-// export default ContactForm;
-
-
-
-
-
 import React, { useState } from 'react';
 import { CheckCircle2, User, Mail, Phone, MessageSquare, Send } from 'lucide-react';
 
@@ -104,22 +27,23 @@ const ContactForm = () => {
     setError('');
 
     try {
-      const response = await fetch('https://api.web3forms.com/submit', {
+      const response = await fetch('https://formspree.io/f/xwlezloj', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Accept: 'application/json',
+          'Accept': 'application/json',
         },
         body: JSON.stringify({
-          access_key: '66d81b11-8534-4866-8398-a19979e21522',
-          ...formData,
-          subject: 'New Consultation Request',
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone || 'N/A',
+          message: formData.message,
+          agreeToTerms: formData.agreeToTerms ? 'Yes' : 'No',
+          _subject: 'New Consultation Request - Sterling Chambers',
         }),
       });
 
-      const result = await response.json();
-
-      if (result.success) {
+      if (response.ok) {
         setIsSubmitted(true);
         setFormData({
           name: '',
@@ -129,7 +53,12 @@ const ContactForm = () => {
           agreeToTerms: false,
         });
       } else {
-        setError('Failed to send request. Please try again later.');
+        const data = await response.json();
+        if (data.errors) {
+          setError(data.errors.map((err) => err.message).join(', '));
+        } else {
+          setError('Failed to send request. Please try again later.');
+        }
       }
     } catch (err) {
       setError('An error occurred. Please try again later.');
@@ -241,7 +170,7 @@ const ContactForm = () => {
             className="mt-1 h-4 w-4 text-[#2E3A59] focus:ring-[#2E3A59] border-[#F5F5F5] rounded"
           />
           <label htmlFor="agreeToTerms" className="text-sm text-[#2E3A59]/80 leading-relaxed">
-            I agree to the confidentiality terms and understand that this consultation request does not 
+            I agree to the confidentiality terms and understand that this consultation request does not
             create an attorney-client relationship. All communications are protected under attorney-client privilege.
           </label>
         </div>
@@ -262,8 +191,8 @@ const ContactForm = () => {
         </button>
         <div className="bg-[#F5F5F5] p-4 rounded-lg">
           <p className="text-xs text-[#2E3A59]/60 leading-relaxed">
-            <strong>Privacy Notice:</strong> Your information is protected under attorney-client privilege 
-            and will never be shared with third parties. We comply with all state and federal privacy regulations. 
+            <strong>Privacy Notice:</strong> Your information is protected under attorney-client privilege
+            and will never be shared with third parties. We comply with all state and federal privacy regulations.
             By submitting this form, you consent to us contacting you about your legal matter.
           </p>
         </div>

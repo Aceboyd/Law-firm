@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Menu, X, Scale } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
+import SterlingLogo from './SterlingLogo';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -17,15 +18,9 @@ const Header = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center py-4">
           {/* Logo */}
-          <div className="flex items-center space-x-1">
-            <div className="bg-primary-500 p-2 rounded-lg">
-              <Scale className="h-8 w-8 text-white" />
-            </div>
-            <div>
-              <h1 className="text-2xl font-serif font-bold text-primary-500 -ml-9">COLEMAN CONSULTANCY</h1>
-              <p className="text-sm text-gray-600 hidden sm:block -ml-9">Legal Excellence Since 1995</p>
-            </div>
-          </div>
+          <a href="#home" className="hover:opacity-95 transition-opacity">
+            <SterlingLogo variant="light" size="medium" />
+          </a>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex space-x-8">

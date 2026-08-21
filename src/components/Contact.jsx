@@ -11,7 +11,7 @@ const Contact = () => {
             Get Your Free Consultation
           </h2>
           <p className="text-xl text-[#2E3A59]/80 max-w-3xl mx-auto">
-            Ready to discuss your legal matter? Contact us today for a confidential consultation. 
+            Ready to discuss your legal matter? Contact us today for a confidential consultation.
             We're here to help you understand your options and protect your rights.
           </p>
         </div>
@@ -23,7 +23,7 @@ const Contact = () => {
               <h3 className="text-2xl font-serif font-bold text-[#2E3A59] mb-6">
                 Contact Information
               </h3>
-              
+
               <div className="space-y-6">
                 <div className="flex items-start space-x-4">
                   <div className="bg-[#2E3A59] p-3 rounded-lg">
@@ -34,11 +34,11 @@ const Contact = () => {
                     <p className="text-[#2E3A59]/80">
                       777 S Figueroa St, Los Angeles, <br />CA 90017, USA
                       <br />
-                      
+
                     </p>
                   </div>
                 </div>
-                
+
                 <div className="flex items-start space-x-4">
                   <div className="bg-[#D4AF37] p-3 rounded-lg">
                     <Phone className="h-6 w-6 text-[#FFFFFF]" />
@@ -51,7 +51,7 @@ const Contact = () => {
                     </p>
                   </div>
                 </div>
-                
+
                 <div className="flex items-start space-x-4">
                   <div className="bg-[#2E3A59] p-3 rounded-lg">
                     <Mail className="h-6 w-6 text-[#FFFFFF]" />
@@ -59,12 +59,12 @@ const Contact = () => {
                   <div>
                     <h4 className="font-semibold text-[#2E3A59] mb-1">Email</h4>
                     <p className="text-[#2E3A59]/80">
-                      info@colemanconsultlaw.com<br />
-                      info@colemanconsultlaw.com
+                      info@sterlingchambers.com<br />
+
                     </p>
                   </div>
                 </div>
-                
+
                 <div className="flex items-start space-x-4">
                   <div className="bg-[#D4AF37] p-3 rounded-lg">
                     <Clock className="h-6 w-6 text-[#FFFFFF]" />
@@ -74,13 +74,13 @@ const Contact = () => {
                     <p className="text-[#2E3A59]/80">
                       Monday - Friday: 8:00 AM - 6:00 PM<br />
                       Saturday: 9:00 AM - 2:00 PM<br />
-                     
+
                     </p>
                   </div>
                 </div>
               </div>
             </div>
-            
+
             {/* Emergency Notice */}
             {/* <div className="bg-[#F5F5F5] border-l-4 border-[#D4AF37] p-6 rounded-lg">
               <div className="flex">

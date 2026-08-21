@@ -1,7 +1,7 @@
 import React from 'react';
 import { Mail, Phone, Award, Calendar } from 'lucide-react';
 
-import coleman from '../assets/images/randy.jpg';
+import curtisImage from '../assets/images/randy.jpg';
 import mic from '../assets/images/mic.jpg';
 import Emily from '../assets/images/emily.jpg';
 
@@ -9,33 +9,33 @@ import Emily from '../assets/images/emily.jpg';
 const Attorneys = () => {
   const attorneys = [
     {
-      name: 'Randy Coleman',
-      title: 'Senior Partner & Founder',
-      image: coleman,
+      name: 'Alejandro Curtis',
+      title: 'Chief Executive Officer & Founder',
+      image: curtisImage,
       specialties: ['Corporate Law', 'Real Estate', 'Business Litigation'],
       experience: '25 Years',
       education: 'Harvard Law School, J.D.',
-      email: 'info@colemanconsultlaw.com',
+      email: 'alejandro.curtis@sterlingchambers.com',
       phone: '+1 (659) 237-0466',
     },
     {
       name: 'Michael R. Thompson',
-      title: 'Criminal Defense Attorney',
+      title: 'Senior Partner & Criminal Defense Lead',
       image: mic,
       specialties: ['Criminal Defense', 'DUI Defense', 'White-Collar Crime'],
       experience: '18 Years',
       education: 'Stanford Law School, J.D.',
-      email: 'michael.thompson@colemanconsultlaw.com',
+      email: 'michael.thompson@sterlingchambers.com',
       phone: '+1 (636) 287-0662',
     },
     {
       name: 'Emily J. Rodriguez',
-      title: 'Family Law Attorney',
+      title: 'Family Law Managing Attorney',
       image: Emily,
       specialties: ['Family Law', 'Divorce', 'Child Custody'],
       experience: '12 Years',
       education: 'Yale Law School, J.D.',
-      email: 'emily.rodriguez@colemanconsultlaw.com',
+      email: 'emily.rodriguez@sterlingchambers.com',
       phone: '+1 (457) 242 7717',
     },
   ];

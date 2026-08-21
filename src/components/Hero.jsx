@@ -24,7 +24,7 @@ const Hero = () => {
                 <span className="text-[#D4AF37] block">Securing Your Future</span>
               </h1>
               <p className="text-xl text-[#F5F5F5] leading-relaxed">
-                With over 25 years of legal excellence, LexGuard Pro provides premier legal representation
+                With over 25 years of legal excellence, Sterling Chambers provides premier legal representation
                 across multiple practice areas. Your trusted advocates when it matters most.
               </p>
             </div>

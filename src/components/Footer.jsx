@@ -1,5 +1,6 @@
 import React from 'react';
-import { Scale, Facebook, Twitter, Linkedin, Mail, Phone, MapPin } from 'lucide-react';
+import { Facebook, Twitter, Linkedin, Mail, Phone, MapPin } from 'lucide-react';
+import SterlingLogo from './SterlingLogo';
 
 const Footer = () => {
   return (
@@ -8,15 +9,9 @@ const Footer = () => {
         <div className="grid lg:grid-cols-4 md:grid-cols-2 gap-8">
           {/* Company Info */}
           <div className="space-y-6">
-            <div className="flex items-center space-x-3">
-              <div className="bg-[#D4AF37] p-2 rounded-lg">
-                <Scale className="h-6 w-6 text-[#FFFFFF]" />
-              </div>
-              <div>
-                <h3 className="text-sm font-serif font-bold text-[#FFFFFF]">COLEMAN CONSULTANCY</h3>
-                <p className="text-sm text-[#F5F5F5]/80">Legal Excellence Since 1995</p>
-              </div>
-            </div>
+            <a href="#home" className="inline-block hover:opacity-95 transition-opacity">
+              <SterlingLogo variant="dark" size="medium" />
+            </a>
             <p className="text-[#F5F5F5]/80 leading-relaxed">
               Defending your rights and securing your future with over 25 years of legal expertise. 
               Your trusted advocates when it matters most.
@@ -92,7 +87,7 @@ const Footer = () => {
               </div>
               <div className="flex items-center space-x-3">
                 <Mail className="h-5 w-5 text-[#D4AF37]" />
-                <span className="text-[#F5F5F5]/80">info@colemanconsultlaw.com</span>
+                <span className="text-[#F5F5F5]/80">info@sterlingchambers.com</span>
               </div>
             </div>
             
@@ -103,7 +98,7 @@ const Footer = () => {
         <div className="border-t border-[#2E3A59]/50 mt-12 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <p className="text-[#F5F5F5]/80 text-sm">
-              © 2024 Coleman Consultancy. All rights reserved. | Attorney Advertising
+              © 2026 Sterling Chambers. All rights reserved. | Attorney Advertising
             </p>
             <div className="flex space-x-6 text-sm">
               <a href="#" className="text-[#F5F5F5]/80 hover:text-[#2E3A59] transition-colors duration-200">
